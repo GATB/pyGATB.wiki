@@ -47,12 +47,6 @@ Read more.
 Finally, the most extended way of using pyGATB relies on making an installation from the source code.
 
 * Pros: benefit from a precise use of the full architecture of **YOUR** computer. 
-* Cons: you have to install the pyGATB compiling stack made of:
-    * a C++/11 compiler (*e.g.* GCC 4.7+, Clang 3.5+, Apple/Clang 6+) **(mandatory)**
-    * [CMake 3.1.0+](http://cmake.org/download) **(mandatory)**
-    * [Cython 0.25](https://pypi.python.org/pypi/Cython/) **(mandatory)**
-    * [Python 3.3+](https://www.python.org/ftp/python/3.4.5/Python-3.4.5.tgz) **(mandatory)**
-    * Python's setuptools >= 0.6b1 **(mandatory)**
-    * python-igraph (optional, for plotting BFS trees)
+* Cons: you have to install the pyGATB compiling stack
 
-Read more.
+[Read more](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code).
