@@ -17,3 +17,13 @@ Then, on the command-line, type:
 #adapt the release number of easy-install to the one available on your system
 easy_install-3.4 pyGATB-0.1-py3.4-macosx-10.9-x86_64.egg
 ```
+# Linux
+
+Download [pyGATB-0.1-py3.5-linux-x86_64.egg](http://gatb-core.gforge.inria.fr/ci-inria/pyGATB-0.1-py3.5-linux-x86_64.egg).
+
+Then, on the command-line, type:
+
+```bash
+#adapt the release number of easy-install to the one available on your system
+easy_install-3 pyGATB-0.1-py3.5-linux-x86_64.egg
+```
