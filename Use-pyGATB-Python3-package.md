@@ -1,11 +1,9 @@
 
-Work under progress... coming soon (April 2017).
-
 # Requirements
 
-You have to have Python3.3+ installed on your system. 
+You must have Python3.3+ installed on your system. 
 
-You can review an installation of Python 3.4 [here](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#install-python3).
+If neede, you can review an installation of Python 3.4 [here](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#install-python3).
 
 # MacOSX
 
