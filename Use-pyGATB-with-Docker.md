@@ -1,1 +1,1 @@
-Try [prebuilt docker images with Jupyter notebook](https://github.com/GATB/pyGATB/docker/).
+[Follow this link](https://github.com/GATB/pyGATB/tree/master/docker).
