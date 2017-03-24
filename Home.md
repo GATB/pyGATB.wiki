@@ -21,8 +21,7 @@ Actually, pyGATB requirements depend upon the way you use the wrapper:
 Using the Docker option is probable the easiest one. 
 
 * Pros: 
-   * it only requires you have Docker installed on your system (_you do not need to even have Python3 installed_).
-   * as a side effect of using Docker: for the first time ever, GATB is available on Windows systems!
+   * it only requires you have Docker installed on your system (_you do not even need have Python3 installed_).
 * Cons: 
    * Docker has to be installed
    * you have limited access to the full power of your computer (_e.g._ cores usage)
