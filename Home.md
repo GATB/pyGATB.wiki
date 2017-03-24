@@ -8,6 +8,8 @@ The current release of pyGATB gives access to the following GATB-Core components
 * **Graph**: the class that holds the De Bruijn graph
 * **Node**: the class that makes graph's nodes
 
+[Learn more](https://github.com/GATB/pyGATB/wiki/Make-a-pyGATB-program).
+
 # Requirements and installation 
 
 Actually, pyGATB requirements depend upon the way you use the wrapper:
