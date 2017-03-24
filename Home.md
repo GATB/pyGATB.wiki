@@ -29,7 +29,7 @@ Using the Docker option is probable the easiest one.
 
 It is a perfect solution if you just want to make a try of pyGATB.
 
-Read more.
+[Read more](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-with-Docker).
 
 ## Use pyGATB Python3 package
 
