@@ -14,16 +14,18 @@ The current release of pyGATB gives access to the following GATB-Core components
 
 Actually, pyGATB requirements depend upon the way you use the wrapper:
 
-* execute pyGATB Python scripts using a Docker container
-* install pyGATB pre-compiled Python3 library
-* compile pyGATB code on your system
+* You can execute pyGATB Python scripts using a Docker container
+* You could also install pyGATB pre-compiled Python3 library
+* Finally, you may want to compile pyGATB code on your system
+
+Each solution has its _pros_ and _cons_. Let's have a review of that.
 
 ## Use pyGATB with Docker
 
-Using the Docker option is probable the easiest one. 
+Using the Docker option is quite easy. 
 
 * Pros: 
-   * it only requires you have Docker installed on your system (_you do not even need have Python3 installed_).
+   * it only requires you have [Docker](https://www.docker.com/community-edition) installed on your system <br> _you do not even need to have Python3 installed_.
 * Cons: 
    * Docker has to be installed
    * you have limited access to the full power of your computer (_e.g._ cores usage)
