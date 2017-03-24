@@ -40,7 +40,7 @@ If you want to get a bit further in taking advantage of your computer resources,
    * Python3 has to be installed
    * pyGATB package requires recent libc++ 
 
-Read more.
+[Read more](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-Python3-package).
 
 ## Use pyGATB from its source code
 
