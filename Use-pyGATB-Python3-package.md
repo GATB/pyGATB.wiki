@@ -1,9 +1,14 @@
 
 # Requirements
 
-You must have Python3.3+ installed on your system. 
+We provide pre-compiled pyGATB Python3 packages for MacOSX and Linux. However, to use them you must have the following release of Python installed:
 
-If neede, you can review an installation of Python 3.4 [here](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#install-python3).
+* MacOSX : Python 3.4 
+* Linux: Python 3.5
+
+If needed, you can review an installation of Python 3.4 [here](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#install-python3).
+
+In addition, there are also "libc" compatibility issues you can review below for each OS.
 
 # MacOSX
 
