@@ -4,7 +4,7 @@ pyGATB is a Python3 wrapper for the GATB-Core library.
 
 The current release of pyGATB gives access to the following GATB-Core components:
 
-* **Bank**: the class that enables to load a Fasta or a Fastaq file
+* [Bank](https://github.com/GATB/pyGATB/wiki/Bank-API): the class that enables to load a Fasta or a Fastaq file
 * **Graph**: the class that holds the De Bruijn graph
 * **Node**: the class that makes graph's nodes
 
