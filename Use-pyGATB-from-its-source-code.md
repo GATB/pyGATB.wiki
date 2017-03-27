@@ -7,11 +7,11 @@ This article explains how to configure your system to:
 
 The following third parties should be already installed:
 
-* a C++/11 compiler (*e.g.* GCC 4.7+, Clang 3.5+, Apple/Clang 6+)
+* a C++/11 compiler; *e.g.* GCC 4.7+, Clang 3.5+, Apple/Clang 6+ (mandatory)
 * [CMake 3.1.0+](http://cmake.org/download) (mandatory)
 * [Python 3.3+](https://www.python.org/ftp/python/3.4.5/Python-3.4.5.tgz) (mandatory)
 * [Cython 0.25](https://pypi.python.org/pypi/Cython/) (mandatory)
-* Python's setuptools >= 0.6b1
+* Python's setuptools >= 0.6b1 (mandatory)
 * python-igraph (optional, for plotting BFS trees)
 
 # Configure your system
