@@ -10,7 +10,7 @@ This code snippet illustrates the use of the **Bank** and **Sequence** APIs:
 
 ```python
 # we import pyGATB Bank
-from pyGATB.bank import Bank
+from gatb import Bank
 
 # We will use a file containing some Fasta sequences
 F_NAME='../thirdparty/gatb-core/gatb-core/test/db/query.fa'
