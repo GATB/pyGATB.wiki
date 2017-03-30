@@ -4,7 +4,7 @@
 We provide pre-compiled pyGATB Python3 packages for MacOSX and Linux. However, to use them you must have the following release of Python installed:
 
 * MacOSX : Python 3.4 
-* Linux: Python 3.5
+* Linux: Python 3.3, 3.4, 3.5 or 3.6
 
 If needed, you can review an installation of Python 3.4 [here](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#install-python3).
 
@@ -25,7 +25,7 @@ _Compatibility notice:_ this package is created using OSX 10.9 and it has [these
 Note: We are in the process of making wheels for macOSX that can be installed with pip.
 
 # Linux
-
+On the command-line, type:
 ```bash
 pip3 install pyGATB
 ```
