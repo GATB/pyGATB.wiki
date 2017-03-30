@@ -27,5 +27,5 @@ Note: We are in the process of making wheels for macOSX that can be installed wi
 # Linux
 On the command-line, type:
 ```bash
-pip3 install pyGATB
+pip3 install --user pyGATB
 ```
