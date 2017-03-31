@@ -29,3 +29,13 @@ On the command-line, type:
 ```bash
 pip3 install --user pyGATB
 ```
+
+# Windows
+
+We don't officially support windows, but the linux package can be installed with [Windows Subsystem for Linux](https://msdn.microsoft.com/commandline/wsl/about).
+
+On bash for Windows, type:
+```bash
+sudo apt-get install python3
+pip3 install --user pyGATB
+```
