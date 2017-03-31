@@ -30,9 +30,10 @@ On the command-line, type:
 pip3 install --user pyGATB
 ```
 
-# Windows
+# Windows 10
 
-We don't officially support windows, but the linux package can be installed with [Windows Subsystem for Linux](https://msdn.microsoft.com/commandline/wsl/about).
+Although we do _not_ officially support windows, the linux package can be installed with
+[Windows Subsystem for Linux](https://msdn.microsoft.com/commandline/wsl/about).
 
 On bash for Windows, type:
 ```bash
