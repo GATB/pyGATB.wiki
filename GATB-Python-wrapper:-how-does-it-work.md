@@ -9,7 +9,7 @@ To enable the use of GATB-Core native c++ calls from a Python3 software you almo
 
 ## A concrete example: Bank API
 
-As you may already know, GATB-CORE's [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) is the class representing a set of sequences, _i.e._ a file of reads.
+As you may already know, GATB-CORE's [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) is the class representing a set of sequences, _i.e._ a file of reads. Bank can handle huge sequence files (Fasta or Fastq, plain text or gzipped), as well as set of files (i.e. a BankAlbum).
 
 Looking at the API of Bank (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html)), you may notice that this class provides this quite interesting method:
 
