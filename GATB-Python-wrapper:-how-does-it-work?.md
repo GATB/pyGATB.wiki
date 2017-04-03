@@ -9,6 +9,8 @@ To enable the use of GATB-Core native c++ calls from a Python3 software you almo
 
 ## A concrete example: Bank API
 
+### Presentation of the players
+
 As you may already know, GATB-CORE's [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) is the class representing a set of sequences, _i.e._ a file of reads. 
 
 Looking at the API of Bank (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html)), you may notice that this class provides this quite interesting method:
@@ -31,7 +33,52 @@ virtual size_t 	getCompositionNb()
 virtual int64_t estimateNbItems()
 // estimation of number of letters in the whole bank [1]
 virtual u_int64_t estimateSequencesSize()
+
+/*[1]: Bank has been designed to handle huge sequence files (Fasta or Fastq, 
+       plain text or gzipped), as well as set of files (i.e. a BankAlbum). 
+       This is the reason why we have methods to estimate content of the Bank 
+       (getting that precise information would require to read once the entire 
+       Bank, whereas an estimation is very fast to obtain).
+*/
 ```
 They will provide some information about the content of the Bank.
 
-[1]: _Bank_ has been designed to handle huge sequence files (Fasta or Fastq, plain text or gzipped), as well as set of files (i.e. a [BankAlbum](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1BankAlbum.html)). This is the reason why we have methods to estimate content of the Bank (getting that precise information would require to read once the entire Bank, whereas an estimation is very fast to obtain).
+### Let's put all players in action using Cython
+
+First of all, we have to declare what "parts" of GATB-Core we want to expose to Python. These are what we called the "players", above: Bank, IBank and Sequence. 
+
+Using the Cython specifications, here is the way we expose the [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) API:
+
+```c
+cdef extern from "gatb/bank/impl/Bank.hpp" namespace "gatb::core::bank::impl":  (1)
+  cdef cppclass Bank:                                                           (2)
+    @staticmethod                                                               (3)
+    IBank* open(const string &uri)
+```
+Or, in plain English: we expose the ```Bank``` class (2) from GATB-Core ```Bank.hpp``` include file (1), and we only provide the ```open()```static method, as it is defined in ```Bank.hpp```. 
+
+In a similar way, here is how we expose:
+
+* [IBank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1IBank.html) API:
+
+```c
+cdef extern from "gatb/bank/api/IBank.hpp" namespace "gatb::core::bank":
+  cdef cppclass IBank(Iterable[Sequence], Bag[Sequence], ISmartPointer):
+    size_t getCompositionNb()
+    uint64_t estimateNbItems()
+    uint64_t estimateSequencesSize()
+```
+* [Sequence](http://gatb-core.gforge.inria.fr/doc/api/structgatb_1_1core_1_1bank_1_1Sequence.html) API:
+
+```c
+cdef extern from "gatb/bank/api/Sequence.hpp" namespace "gatb::core::bank":
+  cdef cppclass Sequence(Data):
+    string getComment()
+    string getQuality()
+    char* getDataBuffer()
+    size_t getDataSize()
+    size_t getIndex()
+```
+If you compare the APIs above mentioned with the official GATB-Core API documentation, you will notice that ```Bank```, ```IBank``` and ```Sequence``` contain more methods: from the Cython point of view, we only expose the API (_e.g._ methods) we want to use. We can simply ignore the rest of the GATB-Core class definitions.
+
+All the above Cython declarations are contained in the [c_bank.pxd](https://github.com/GATB/pyGATB/blob/master/include/c_bank.pxd) Cython source code; you can review that file to see how it is precisely written.
