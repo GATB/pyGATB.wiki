@@ -4,12 +4,12 @@ The pyGATB wrapper fully relies on the [Cython](http://cython.org/) library.
 
 To enable the use of GATB-Core native c++ calls from a Python3 software you almost just need to write two files:
 
-* a PXD file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python
-* a PYI file: it contains the Python business logic to use in a Python source code
+* a PXD file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python; a ```PXD```file can be viewed as an include.
+* a PYI file: it contains the Python business logic to use in a Python source code; a ```PYI```file can be viewed as an implementation.
 
 ## A concrete example: Bank API
 
-### Presentation of the players
+### Presentation of the players: Bank, IBank and Sequence
 
 As you may already know, GATB-CORE's [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) is the class representing a set of sequences, _i.e._ a file of reads. 
 
@@ -44,6 +44,8 @@ virtual u_int64_t estimateSequencesSize()
 They will provide some information about the content of the Bank.
 
 ### Let's put all players in action using Cython
+
+#### PXD file: the include
 
 First of all, we have to declare what "parts" of GATB-Core we want to expose to Python. These are what we called the "players", above: Bank, IBank and Sequence. 
 
@@ -82,3 +84,23 @@ cdef extern from "gatb/bank/api/Sequence.hpp" namespace "gatb::core::bank":
 If you compare the APIs above mentioned with the official GATB-Core API documentation, you will notice that ```Bank```, ```IBank``` and ```Sequence``` contain more methods: from the Cython point of view, we only expose the API (_e.g._ methods) we want to use. We can simply ignore the rest of the GATB-Core class definitions.
 
 All the above Cython declarations are contained in the [c_bank.pxd](https://github.com/GATB/pyGATB/blob/master/include/c_bank.pxd) Cython source code; you can review that file to see how it is precisely written.
+
+#### PYI file: the implementation
+
+In order to use a Bank class, which is a c++ GATB-Core element, we now have to write its Python counterpart... this is the purpose of the PYI file [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi).
+
+From this Cython implementation file, let us have a closer look at the declaration of Bank.
+
+We import our include file:
+
+```c
+from c_bank cimport Bank as cBank
+```
+
+We declare a Bank class (and this one is the Python name):
+
+```c
+cdef class Bank:
+```
+
+.../... under construction
