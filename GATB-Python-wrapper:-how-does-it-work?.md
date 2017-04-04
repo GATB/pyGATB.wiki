@@ -1,4 +1,3 @@
-**Documentation in progress...**
 ## Presentation
 
 The pyGATB wrapper fully relies on the [Cython](http://cython.org/) library.
@@ -221,3 +220,14 @@ Using _pyGATB_ to read a file of reads is as simple as:
 ```
 
 This code snippet is taken from [read_seq.py](https://github.com/GATB/pyGATB/blob/master/samples/read_seq.py). More code snippets are available in [samples](https://github.com/GATB/pyGATB/blob/master/samples) directory from [pyGATB project](https://github.com/GATB/pyGATB).
+
+## Code organization
+
+* GATB-Core API declarations are all provided within several **PXD** files located in the [include](https://github.com/GATB/pyGATB/tree/master/include) directory
+* Cython declarations are all located within several **PYI** files  located in the [src](https://github.com/GATB/pyGATB/tree/master/src) directory
+* in turn, all PYI files are added to the [core.pyx](https://github.com/GATB/pyGATB/blob/master/src/core.pyx) file
+* finally, the magic of compiling all this _Cython_ code comes from [this](https://github.com/GATB/pyGATB/blob/master/src/CMakeLists.txt) CMake project file
+
+## Code compiling
+
+... in progress..
