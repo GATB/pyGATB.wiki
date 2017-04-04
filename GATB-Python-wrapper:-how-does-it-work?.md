@@ -4,8 +4,8 @@ The pyGATB wrapper fully relies on the [Cython](http://cython.org/) library.
 
 To enable the use of GATB-Core native c++ calls from a Python3 software you almost just need to write two files:
 
-* a PXD file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python; a ```PXD```file can be viewed as an include.
-* a PYI file: it contains the Python business logic to use in a Python source code; a ```PYI```file can be viewed as an implementation.
+* a ```PXD``` file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python; a ```PXD```file can be viewed as an include.
+* a ```PYI``` file: it contains the Python business logic to use in a Python source code; a ```PYI```file can be viewed as an implementation.
 
 There is also another important requirement:
 
@@ -17,7 +17,7 @@ There is also another important requirement:
 
 As you may already know, GATB-CORE's [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) is the class representing a set of sequences, _i.e._ a file of reads. 
 
-Looking at the API of Bank (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html)), you may notice that this class provides this quite interesting method:
+Looking at the API of ```Bank``` (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html)), you may notice that this class provides this quite interesting method:
 
 ```c
 static IBank * open (const std::string &uri)
@@ -25,9 +25,9 @@ static IBank * open (const std::string &uri)
 
 This is THE method to use to open a sequence file with GATB-Core. 
 
-In turn, we can see that the ```open()```method returns an instance of the IBank class. 
+In turn, we can see that the ```open()```method returns an instance of the ```IBank``` class. 
 
-Looking at the definition of IBank (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1IBank.html)), we can see that it inherits from ```Iterable<Sequence>```. This class hierarchy gives a key feature: we have to use that iterator to get the many sequences contained in the Bank instance.
+Looking at the definition of ```IBank``` (see [here](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1IBank.html)), we can see that it inherits from ```Iterable<Sequence>```. This class hierarchy gives a key feature: we have to use that iterator to get the many sequences contained in the ```Bank``` instance.
 
 We also notice that we could be interested in these methods:
 ```c
@@ -45,13 +45,13 @@ virtual u_int64_t estimateSequencesSize()
        Bank, whereas an estimation is very fast to obtain).
 */
 ```
-They will provide some information about the content of the Bank.
+They will provide some information about the content of the ```Bank```.
 
 ### Let's put all players in action using Cython
 
 #### PXD file: the include
 
-First of all, we have to declare what "parts" of GATB-Core we want to expose to Python. These are what we called the "players", above: Bank, IBank and Sequence. 
+First of all, we have to declare what "parts" of GATB-Core we want to expose to Python. These are what we called the "players", above: ```Bank```, ```IBank``` and ```Sequence```. 
 
 Using the Cython specifications, here is the way we expose the [Bank](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1Bank.html) API:
 
@@ -61,7 +61,7 @@ cdef extern from "gatb/bank/impl/Bank.hpp" namespace "gatb::core::bank::impl":  
     @staticmethod                                                               (3)
     IBank* open(const string &uri)
 ```
-Or, in plain English: we expose the ```Bank``` class (2) from GATB-Core ```Bank.hpp``` include file (1), and we only provide the ```open()```static method, as it is defined in ```Bank.hpp```. 
+Or, in plain English: we expose the ```Bank``` class (2) from GATB-Core ```Bank.hpp``` include file (1), and we only provide the ```open()```static method (3), as it is defined in ```Bank.hpp```. 
 
 In a similar way, here is how we expose:
 
@@ -85,15 +85,15 @@ cdef extern from "gatb/bank/api/Sequence.hpp" namespace "gatb::core::bank":
     size_t getDataSize()
     size_t getIndex()
 ```
-If you compare the APIs above mentioned with the official GATB-Core API documentation, you will notice that ```Bank```, ```IBank``` and ```Sequence``` contain more methods: from the Cython point of view, we only expose the API (_e.g._ methods) we want to use. We can simply ignore the rest of the GATB-Core class definitions.
+If you compare the above mentioned APIs with the official GATB-Core API documentation, you will notice that ```Bank```, ```IBank``` and ```Sequence``` contain more methods: from the _Cython_ point of view, we only expose the API (_e.g._ methods) we want to use. We can simply ignore the rest of the GATB-Core class definitions.
 
-All the above Cython declarations are contained in the [c_bank.pxd](https://github.com/GATB/pyGATB/blob/master/include/c_bank.pxd) Cython source code; you can review that file to see how it is precisely written.
+All the above declarations are contained in the [c_bank.pxd](https://github.com/GATB/pyGATB/blob/master/include/c_bank.pxd) _Cython_ source code; you can review that file to see how it is precisely written.
 
 #### PYI file: the implementation
 
-In order to use a Bank class, which is a c++ GATB-Core element, we now have to write its Python counterpart... this is the purpose of the PYI file [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi).
+In order to use a ```Bank``` class, which is a c++ GATB-Core element, we now have to write its Python counterpart... this is the purpose of the PYI file [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi).
 
-From this Cython implementation file, let us have a closer look at the declaration of Bank.
+From this _Cython_ implementation file, let us have a closer look at the implementation of ```Bank```.
 
 We import our include file:
 
@@ -101,7 +101,7 @@ We import our include file:
 from c_bank cimport Bank as cBank
 ```
 
-We declare a Bank class (and this one is the Python name) taking into account to keep a reference to the underlying GATB-Core Bank instance:
+We declare a Python ```Bank``` class in such a way that it keeps a reference to the underlying GATB-Core ```Bank``` instance:
 
 ```c
 cdef class Bank:
@@ -111,7 +111,7 @@ cdef class Bank:
     self.thisptr = cBank.open(uri.encode('ascii'))   <-- call to GATB's Bank constructor
 ```
 
-Then, let's implement a very basic method we have seen above: ```uint64_t estimateNbItems()```, which gives an estimation of the number of sequences contained in a (potentially very huge) sequence file or set of files (remember that GATB-Core manages [BankAlbum](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1BankAlbum.html) natively). Here is how we do that using _Cython_:
+Then, let's implement a very basic method we have seen above: ```uint64_t estimateNbItems()```, which gives an estimation of the number of sequences contained in a (potentially very huge) sequence file or set of files (remember that GATB-Core natively manages [BankAlbum](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1BankAlbum.html)). Here is how we do that using _Cython_:
 
 ```c
   property estimateNbSequences:             <-- we use a property instead of a method. By the way, notice that 
@@ -130,7 +130,7 @@ A GATB-Core ```Sequence``` is made of:
 * a _sequence of nucleotides_ 
 * a _quality string_ (FastQ only)
 
-So the skeleton of our Cython based ```Sequence``` is as follows:
+So the skeleton of our _Cython_ based ```Sequence``` is as follows:
 
 ```c
 cdef class Sequence:
@@ -162,7 +162,7 @@ cdef class Sequence:
     return seq
 ```
 
-You won't access ```Sequence``` directly from a _Python_ perspective. However, you will do that by way of an ```iterator``` available from ```Bank```. So, after creating the ```Sequence``` class, we simply create its corresponding ```SequenceIterator```, as follows:
+You won't access ```Sequence``` directly from a _Python_ perspective. However, you will do that by way of an ```iterator``` available from ```Bank```. So, after creating the ```Sequence``` class, we simply create the corresponding ```SequenceIterator```, as follows:
 
 ```c
 cdef class SequenceIterator:
@@ -199,24 +199,26 @@ Finally, we give an access to this ```SequenceIterator``` from the ```Bank``` cl
 
 ### Putting it all together
 
-You can review the entire implementation of Cython ```Bank```, ```SequenIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
+You can review the entire implementation of _Cython_ ```Bank```, ```SequenIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
 
 ### Using pyGATB wrapper
 
 Using _pyGATB_ to read a file of reads is as simple as:
 
 ```python
-  from gatb import Bank
-  # We create the bank representation of the Fasta sequence file 
-  bank=Bank('query.fa')
+# We import pyGATB.Bank
+from gatb import Bank
+  
+# We create the bank representation of the Fasta sequence file 
+bank=Bank('query.fa')
 
-  # We display bank file name and type
-  print ("File '%s' is of type: %s"% (bank.uri, bank.type))
+# We display bank file name and type
+print ("File '%s' is of type: %s"% (bank.uri, bank.type))
 
-  # We iterate over some sequences.
-  for i, seq in enumerate(bank):
-    seqid=seq.comment.decode("utf-8").split(" ")[0]
-    print('%d: %s: %d letters' % (i, seqid, len(seq)))
+# We iterate over some sequences
+for i, seq in enumerate(bank):
+  seqid=seq.comment.decode("utf-8").split(" ")[0]
+  print('%d: %s: %d letters' % (i, seqid, len(seq)))
 ```
 
 This code snippet is taken from [read_seq.py](https://github.com/GATB/pyGATB/blob/master/samples/read_seq.py). More code snippets are available in [samples](https://github.com/GATB/pyGATB/blob/master/samples) directory from [pyGATB project](https://github.com/GATB/pyGATB).
@@ -224,13 +226,13 @@ This code snippet is taken from [read_seq.py](https://github.com/GATB/pyGATB/blo
 ## Code organization
 
 * GATB-Core API declarations are all provided within several **PXD** files located in the [include](https://github.com/GATB/pyGATB/tree/master/include) directory
-* Cython declarations are all located within several **PYI** files  located in the [src](https://github.com/GATB/pyGATB/tree/master/src) directory
+* Cython declarations are all located within several **PYI** files located in the [src](https://github.com/GATB/pyGATB/tree/master/src) directory
 * in turn, all PYI files are added to the [core.pyx](https://github.com/GATB/pyGATB/blob/master/src/core.pyx) file
 * finally, the magic of compiling all this _Cython_ code comes from [this](https://github.com/GATB/pyGATB/blob/master/src/CMakeLists.txt) CMake project file
 
 ## Code compiling
 
-Compiling pyGATB's Cython codes is done as follows:
+Compiling pyGATB's Cython codes is done as follows ([requirements](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#dependencies)):
 
 ```bash
 cd <pyGATB_Home>
@@ -239,13 +241,13 @@ cmake ..
 ```
 More on building pyGATB source code: [Linux](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#build-pygatb-on-linux), [MacOSX](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#build-pygatb-on-osx).
 
-Then, you can test pyGATB (run that command from the _build_ directory):
+Then, you can test pyGATB as follows (run that command from the _build_ directory):
 
 ```bash
 python3 setup.py test
 ```
 
-This Python command executes test snippets located in the [tests](https://github.com/GATB/pyGATB/tree/master/tests) directory. Upgrading pyGATB Cython codes should imply you also upgrade these test snippets to continuously check new/updated codes.
+This Python command executes test snippets located in the [tests](https://github.com/GATB/pyGATB/tree/master/tests) directory. Upgrading pyGATB Cython codes should imply you also upgrade these test snippets to continuously check new and updated codes.
 
 To let Python be aware of the pyGATB module, run this command (still from the _build_ directory):
 
