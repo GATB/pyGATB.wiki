@@ -178,7 +178,7 @@ cdef class SequenceIterator:
   def __iter__(self):
     return self
 ```
-And finally, we give an access to this ```SequenceIterator``` from the Bank class by adding an implementation of ```__iter()__```method as follows:
+Finally, we give an access to this ```SequenceIterator``` from the Bank class by adding an implementation of ```__iter()__```method as follows:
 
 ```c
   def __iter__(self):
@@ -191,5 +191,23 @@ And finally, we give an access to this ```SequenceIterator``` from the Bank clas
     it.thisptr.first()
     return it
 ```
+### Putting it all together
 
-.../... under construction
+You can review the entire implementation of Cython ```Bank```, ```SequenIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
+
+### Using pyGATB wrapper
+
+Using pyGATB to read a file of reads is as simple as:
+```python
+  from gatb import Bank
+  # We create the bank representation of the Fasta sequence file 
+  bank=Bank('query.fa')
+  #   
+print ("File '%s' is of type: %s"% (bank.uri, bank.type))
+
+# We iterate over some sequences.
+for i, seq in enumerate(bank):
+  seqid=seq.comment.decode("utf-8").split(" ")[0]
+  print('%d: %s: %d letters' % (i, seqid, len(seq)))
+```
+This code snippet is taken from sample [read_seq.py](https://github.com/GATB/pyGATB/blob/master/samples/read_seq.py). More code snippets are available in [samples](https://github.com/GATB/pyGATB/blob/master/samples) directory from [pyGATB project](https://github.com/GATB/pyGATB).
