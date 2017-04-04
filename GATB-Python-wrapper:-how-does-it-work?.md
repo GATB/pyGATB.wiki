@@ -1,15 +1,15 @@
 ## Presentation
 
-The pyGATB wrapper fully relies on the [Cython](http://cython.org/) library.
+The pyGATB wrapper fully relies on the [Cython](http://cython.org/) compiler. Cython code is a superset of standard Python and is compiled into C/C++ that use the native CPython C API. This middleground allows to simultaneously declare new Python types and call C/C++ functions.
 
 To enable the use of GATB-Core native c++ calls from a Python3 software you almost just need to write two files:
 
-* a ```PXD``` file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python; a ```PXD```file can be viewed as an include.
-* a ```PYI``` file: it contains the Python business logic to use in a Python source code; a ```PYI```file can be viewed as an implementation.
+* a ```.PXD``` file: it describes the c/c++ APIs (from GATB-Core) you want to expose to Python; a ```.PXD```file can be viewed as an include.
+* a ```.PYX``` file: it contains the Python business logic to use in a Python source code; a ```.PYX```file can be viewed as an implementation of a single python extension module (a `import`able shared-object library). In pyGATB, the extension module source is `core.pyx`, but it's content is split into multiple ```.PYI``` files.
 
 There is also another important requirement:
 
-* to understand the [GATB-Core c++ API](http://gatb-core.gforge.inria.fr/doc/api/index.html) so that one can convert these c++ APIs into Cython ones
+* to understand the [GATB-Core c++ API](http://gatb-core.gforge.inria.fr/doc/api/index.html) so that one can convert these c++ APIs into Cython ones. For instance, it's important to get the intricacies of memory management and the liveness of C++ instances.
 
 ## A concrete example: Bank API
 
@@ -262,3 +262,9 @@ As soon as pyGATB module is installed in Python, run a pyGATB based code snippet
 ```bash
 python3 ../samples/read_album.py
 ```
+
+## CMake and Cython
+
+A normal Python package is build with a `setup.py`. This build process employ the distutils and setuptools. It even allows to compile C and Cython extension modules. However, with pyGATB, we don't use this last part since the configuration process of gatb-core is based on CMake.
+
+The CMake project builds `core.so` and replicates the python source tree (`setup.py`, `src` and `tests` directories) in the build directory. The `setup.py` commands are then run from there.
