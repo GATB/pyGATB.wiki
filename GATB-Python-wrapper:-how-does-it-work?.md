@@ -112,7 +112,7 @@ cdef class Bank:
     self.thisptr = cBank.open(uri.encode('ascii'))   <-- call to GATB's Bank constructor
 ```
 
-Then, let's implement a very basic method we have seen above: ```uint64_t estimateNbItems()```, which gives an estimation of the number of sequences contained in a (potentially very huge) sequence file or set of files (remember that GATB-Core manages Bank Album natively). Here is how we do that using Cython:
+Then, let's implement a very basic method we have seen above: ```uint64_t estimateNbItems()```, which gives an estimation of the number of sequences contained in a (potentially very huge) sequence file or set of files (remember that GATB-Core manages [BankAlbum](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1bank_1_1impl_1_1BankAlbum.html) natively). Here is how we do that using _Cython_:
 
 ```c
   property estimateNbSequences:             <-- we use a property instead of a method. By the way, notice that 
@@ -122,16 +122,23 @@ Then, let's implement a very basic method we have seen above: ```uint64_t estima
 
 ### Adding iterator over Sequences on Bank
 
-Now, the core of the Bank API is designed to give an efficient access to the many sequences. For that purpose, GATB-Core provides [Sequence](http://gatb-core.gforge.inria.fr/doc/api/structgatb_1_1core_1_1bank_1_1Sequence.html) and  [Iterator<Sequence>](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1tools_1_1dp_1_1Iterator.html) for which we have to provide Cython counterparts.
+Now, the core of the ```Bank``` API is designed to give an efficient access to the sequences. For that purpose, GATB-Core provides [Sequence](http://gatb-core.gforge.inria.fr/doc/api/structgatb_1_1core_1_1bank_1_1Sequence.html) and  [Iterator<Sequence>](http://gatb-core.gforge.inria.fr/doc/api/classgatb_1_1core_1_1tools_1_1dp_1_1Iterator.html) for which we have to provide _Cython_ counterparts.
 
-A Sequence is made of a description, a sequence of nucleotides and a quality string (FastQ only). In addition, GATB-Core provides an index value for each sequence contained in a Bank. So the skeleton of Cython based Sequence is as follows:
+A GATB-Core ```Sequence``` is made of:
+
+* an _index value_
+* a _description_
+* a _sequence of nucleotides_ 
+* a _quality string_ (FastQ only)
+
+So the skeleton of our Cython based ```Sequence``` is as follows:
 
 ```c
 cdef class Sequence:
-  # description, sequence and quality
-  cdef public bytes comment, sequence, quality
   # index value
   cdef public size_t index
+  # description, sequence and quality
+  cdef public bytes comment, sequence, quality
 
   def __init__(self):
     # require to use fromCpp() method from SequenceIterator
@@ -144,7 +151,8 @@ cdef class Sequence:
     return self.sequence
   
   @staticmethod
-  cdef fromCpp(c_bank.Sequence &cseq):
+  cdef fromCpp(c_bank.Sequence &cseq):            <--- its use is explained just below
+    # Creates a 'Cython' Sequence from a 'GATB' one    
     cdef Sequence seq = Sequence.__new__(Sequence)
     if cseq.getDataEncoding() != 0: #cData.Encoding_e.ASCII:
       raise NotImplemented('Only ascii sequences are supported')
@@ -154,11 +162,8 @@ cdef class Sequence:
     seq.quality = cseq.getQuality()
     return seq
 ```
-Note: use of ```fromCpp(c_bank.Sequence &cseq)``` is explained just below.
 
-From a Python perspective you won't access ```Sequence``` directly. However, you will do that by way of an iterator available from Bank. 
-
-So, after creating the ```Sequence``` class, we simply create its corresponding ```SequenceIterator```, as follows:
+You won't access ```Sequence``` directly from a _Python_ perspective. However, you will do that by way of an ```iterator``` available from ```Bank```. So, after creating the ```Sequence``` class, we simply create its corresponding ```SequenceIterator```, as follows:
 
 ```c
 cdef class SequenceIterator:
@@ -178,7 +183,8 @@ cdef class SequenceIterator:
   def __iter__(self):
     return self
 ```
-Finally, we give an access to this ```SequenceIterator``` from the Bank class by adding an implementation of ```__iter()__```method as follows:
+
+Finally, we give an access to this ```SequenceIterator``` from the ```Bank``` class by adding an implementation of ```__iter()__```method as follows:
 
 ```c
   def __iter__(self):
@@ -191,23 +197,27 @@ Finally, we give an access to this ```SequenceIterator``` from the Bank class by
     it.thisptr.first()
     return it
 ```
+
 ### Putting it all together
 
 You can review the entire implementation of Cython ```Bank```, ```SequenIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
 
 ### Using pyGATB wrapper
 
-Using pyGATB to read a file of reads is as simple as:
+Using _pyGATB_ to read a file of reads is as simple as:
+
 ```python
   from gatb import Bank
   # We create the bank representation of the Fasta sequence file 
   bank=Bank('query.fa')
-  #   
-print ("File '%s' is of type: %s"% (bank.uri, bank.type))
 
-# We iterate over some sequences.
-for i, seq in enumerate(bank):
-  seqid=seq.comment.decode("utf-8").split(" ")[0]
-  print('%d: %s: %d letters' % (i, seqid, len(seq)))
+  # We display bank file name and type
+  print ("File '%s' is of type: %s"% (bank.uri, bank.type))
+
+  # We iterate over some sequences.
+  for i, seq in enumerate(bank):
+    seqid=seq.comment.decode("utf-8").split(" ")[0]
+    print('%d: %s: %d letters' % (i, seqid, len(seq)))
 ```
-This code snippet is taken from sample [read_seq.py](https://github.com/GATB/pyGATB/blob/master/samples/read_seq.py). More code snippets are available in [samples](https://github.com/GATB/pyGATB/blob/master/samples) directory from [pyGATB project](https://github.com/GATB/pyGATB).
+
+This code snippet is taken from [read_seq.py](https://github.com/GATB/pyGATB/blob/master/samples/read_seq.py). More code snippets are available in [samples](https://github.com/GATB/pyGATB/blob/master/samples) directory from [pyGATB project](https://github.com/GATB/pyGATB).
