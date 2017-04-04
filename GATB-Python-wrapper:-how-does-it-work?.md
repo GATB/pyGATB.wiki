@@ -97,10 +97,21 @@ We import our include file:
 from c_bank cimport Bank as cBank
 ```
 
-We declare a Bank class (and this one is the Python name):
+We declare a Bank class (and this one is the Python name) taking into account to keep a reference to the underlying GATB-Core Bank instance:
 
 ```c
 cdef class Bank:
+  cdef c_bank.IBank* thisptr                         <-- reference to Bank instance (GATB-Core)
+
+  def __cinit__(self, str uri):                      <-- Python constructor
+    self.thisptr = cBank.open(uri.encode('ascii'))   <-- call to GATB's Bank constructor
 ```
 
+Then, let's implement a very basic method we have seen above: ```uint64_t estimateNbItems()```, which gives an estimation of the number of sequences contained in a (potentially very huge) sequence file or set of files (remember that GATB-Core manages Bank Album natively). Here is how we do that using Cython:
+
+```c
+  property estimateNbSequences:             <-- we use a property instead of a method. By the way, notice that 
+    def __get__(self):                          there is no need for the Python implementation to follow GATB names
+      return self.thisptr.estimateNbItems() <-- we call the corresponding method from the GATB's Bank API
+```
 .../... under construction
