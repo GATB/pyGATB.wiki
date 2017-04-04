@@ -53,3 +53,8 @@ Finally, the most extended way of using pyGATB relies on making an installation 
 * Cons: you have to install the pyGATB compiling stack
 
 [Read more](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code).
+
+## GATB-Core to Python: How does it work?
+
+You can read [this article](https://github.com/GATB/pyGATB/wiki/GATB-Python-wrapper:-how-does-it-work%3F) to understand how _Cython_ is used to provide native GATB-Core c++ APIs to the Python programming language.
+ 
