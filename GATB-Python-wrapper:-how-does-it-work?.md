@@ -230,4 +230,33 @@ This code snippet is taken from [read_seq.py](https://github.com/GATB/pyGATB/blo
 
 ## Code compiling
 
-... in progress..
+Compiling pyGATB's Cython codes is done as follows:
+
+```bash
+cd <pyGATB_Home>
+mkdir build ; cd build
+cmake ..
+```
+More on building pyGATB source code: [Linux](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#build-pygatb-on-linux), [MacOSX](https://github.com/GATB/pyGATB/wiki/Use-pyGATB-from-its-source-code#build-pygatb-on-osx).
+
+Then, you can test pyGATB (run that command from the _build_ directory):
+
+```bash
+python3 setup.py test
+```
+
+This Python command executes test snippets located in the [tests](https://github.com/GATB/pyGATB/tree/master/tests) directory. Upgrading pyGATB Cython codes should imply you also upgrade these test snippets to continuously check new/updated codes.
+
+To let Python be aware of the pyGATB module, run this command (still from the _build_ directory):
+
+```bash
+python3 setup.py install --user
+```
+
+```--user```implies that pyGATB is only installed for YOU, not for the entire system: recommended when developing the pyGATB module.
+
+As soon as pyGATB module is installed in Python, run a pyGATB based code snippet as follows:
+
+```bash
+python3 ../samples/read_album.py
+```
