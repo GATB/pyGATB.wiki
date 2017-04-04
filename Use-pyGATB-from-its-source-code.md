@@ -139,14 +139,19 @@ cmake . .. -DCMAKE_BUILD_TYPE=Release
 
 # Python3 installer put Python3 in a place that is not 
 # convenient for CMake... so we have to specify where are
-# located Python3 libs and includes
+# located Python3 libs AND includes
 cmake . .. -DCMAKE_BUILD_TYPE=Release \
 -DPYTHON_LIBRARY="/Library/Frameworks/Python.framework/Versions/3.4/lib/libpython3.4.dylib" \
 -DPYTHON_INCLUDE_DIR="/Library/Frameworks/Python.framework/Versions/3.4/include/python3.4m"
 
 # --> Carefully check that CMake has located Cython and Python3
+#
+#     As an example, here is what we can see on OSX (taken from last lines of CMake trace):
+#     -- Found PythonInterp: /Library/Frameworks/Python.framework/Versions/3.4/bin/python3.4 (found version "3.4.4") 
+#     -- Found Cython: /Library/Frameworks/Python.framework/Versions/3.4/bin/cython  
+#     -- Found PythonLibs: /Library/Frameworks/Python.framework/Versions/3.4/lib/libpython3.4.dylib (found version "3.4.4") 
 
-# ok... then: build pyGATB
+# OK?... then: build pyGATB
 make -j8
 
 # Run test
