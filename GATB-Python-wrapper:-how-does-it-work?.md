@@ -183,7 +183,7 @@ cdef class SequenceIterator:
     return self
 ```
 
-Finally, we give an access to this ```SequenceIterator``` from the ```Bank``` class by adding an implementation of ```__iter()__```method as follows:
+Finally, we give an access to this ```SequenceIterator``` from the ```Bank``` class by adding an implementation of ```iter()```method as follows:
 
 ```c
   def __iter__(self):
@@ -199,7 +199,7 @@ Finally, we give an access to this ```SequenceIterator``` from the ```Bank``` cl
 
 ### Putting it all together
 
-You can review the entire implementation of _Cython_ ```Bank```, ```SequenIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
+You can review the entire implementation of _Cython_ ```Bank```, ```SequenceIterator``` and ```Sequence``` within the [bank.pyi](https://github.com/GATB/pyGATB/blob/master/src/bank.pyi) file.
 
 ### Using pyGATB wrapper
 
