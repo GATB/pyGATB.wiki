@@ -4,7 +4,7 @@
 
 * to open a sequence file
 * to iterate over its sequences
-* to do some work with **Sequence** objects
+* to do some work with [Sequence](https://github.com/GATB/pyGATB/wiki/Sequence-API) objects
 
 This code snippet illustrates the use of the **Bank** and **Sequence** APIs:
 
