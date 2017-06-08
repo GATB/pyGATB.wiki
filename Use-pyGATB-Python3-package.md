@@ -12,7 +12,7 @@ In addition, there are also "libc" compatibility issues you can review below for
 
 # MacOSX
 
-Download [pyGATB-0.1.2-py3.4-macosx-10.9-x86_64.egg](http://gatb-core.gforge.inria.fr/ci-inria/pyGATB-0.1.1-py3.4-macosx-10.9-x86_64.egg).
+Download [pyGATB-0.1.2-py3.4-macosx-10.9-x86_64.egg](http://gatb-core.gforge.inria.fr/ci-inria/pyGATB-0.1.2-py3.4-macosx-10.9-x86_64.egg).
 
 Then, on the command-line, type:
 
