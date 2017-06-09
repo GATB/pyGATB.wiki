@@ -1,6 +1,6 @@
 # Presentation
 
-pyGATB is a Python3 wrapper for the GATB-Core library.
+pyGATB is a Python3 wrapper for the [GATB-Core library](https://github.com/GATB/gatb-core/wiki).
 
 The current release of pyGATB gives access to the following GATB-Core components:
 
